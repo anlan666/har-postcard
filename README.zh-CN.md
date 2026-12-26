@@ -32,3 +32,9 @@ SVG 最多展示当前排序的前 60 条，JSON 包含筛选后的全部条目�
 node scripts/standalone.js > har-postcard.html
 node --test
 ```
+
+<!-- related -->
+
+## 相关工具
+
+[用 Mask Repeat 批量遮挡问题截图中的重复信息](https://github.com/anlan666/mask-repeat) · [浏览全部十款工具](https://anlan666.github.io/anlan3422/?lang=zh)
