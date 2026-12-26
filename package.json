@@ -1,0 +1,26 @@
+{
+  "name": "@anlan666/har-postcard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a HAR into a shareable waterfall of timings and status codes. No URLs, cookies or payloads in the exported SVG or JSON.",
+  "license": "MIT",
+  "main": "docs/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:anlan666/har-postcard",
+  "keywords": [
+    "har",
+    "web-performance",
+    "waterfall",
+    "privacy",
+    "devtools",
+    "data-visualization"
+  ],
+  "bin": {
+    "har-postcard": "cli.js"
+  }
+}

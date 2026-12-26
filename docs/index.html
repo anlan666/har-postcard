@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>HAR Postcard · Share the timing</title>
+    <meta
+      name="description"
+      content="Turn a HAR into a shareable waterfall of timings and status codes. No URLs, cookies or payloads in the exported SVG or JSON."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#006c62" />
+          <path d="M5 7h9v4H5zM10 14h10v4H10zM16 21h11v4H16z" fill="#fff" /></svg
+        ><strong>HAR Postcard</strong>
+      </div>
+      <nav class="row">
+        <span class="muted">Local processing · No uploads</span>
+        <a
+          class="btn"
+          href="https://github.com/anlan666/har-postcard/blob/main/README.zh-CN.md"
+          target="_blank"
+          rel="noopener"
+          >中文指南</a
+        >
+        <a
+          class="btn"
+          href="https://github.com/anlan666/har-postcard"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to process files in this tab.</noscript>
+      <div class="bar intro">
+        <div>
+          <h1>Share a waterfall without the URLs.</h1>
+          <p>
+            Drop a HAR file. Rebuild the timing chart from an allowlist and leave out headers,
+            credentials, bodies and hostnames.
+          </p>
+        </div>
+        <div class="row">
+          <button id="example">Example</button><button class="primary" id="open">Open HAR</button>
+        </div>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="stack">
+        <section class="bar panel toolbar">
+          <div class="row">
+            <select id="view" aria-label="Filter requests">
+              <option value="all">All requests</option>
+              <option value="slow">Slowest first</option>
+              <option value="bad">4xx and 5xx</option>
+              <option value="wait">Longest wait</option>
+            </select>
+            <label><input id="coarse" type="checkbox" /> Round to 50 ms + hide exact codes</label>
+          </div>
+          <div class="row">
+            <button id="json">Timing JSON</button
+            ><button class="primary" id="svg">Download SVG</button>
+          </div>
+        </section>
+        <div class="bar">
+          <div class="row">
+            <span id="mode" class="pill"></span><span id="stats" class="muted"></span>
+          </div>
+          <small>Timing and request order can still be distinctive.</small>
+        </div>
+        <section class="grid split">
+          <div id="chart"></div>
+          <aside class="stack">
+            <section class="panel stack">
+              <span class="overline">In this view</span>
+              <div>
+                <small>Last response</small>
+                <h2 id="end"></h2>
+              </div>
+              <div>
+                <small>Longest request</small>
+                <h2 id="slow"></h2>
+              </div>
+              <div>
+                <small>Sum of wait phases</small>
+                <h2 id="waitTime"></h2>
+              </div>
+            </section>
+            <section class="panel stack explanation">
+              <h2>Kept in the export</h2>
+              <p>
+                Relative start, phase lengths, fixed resource type, status, row number and local
+                host alias.
+              </p>
+              <p>
+                SVG includes up to 60 rows. JSON includes every row in the current view. Neither is
+                a HAR file.
+              </p>
+              <small>Hosts receive sequential labels per file. Never share the original HAR.</small>
+            </section>
+          </aside>
+        </section>
+        <details class="panel">
+          <summary>Inspect the first three exported rows</summary>
+          <pre id="preview"></pre>
+        </details>
+        <details class="panel">
+          <summary>How timings are interpreted</summary>
+          <p>
+            Unavailable phases are zero. TLS is already counted in connect. If phases exceed a
+            reported duration they shrink proportionally. Unexplained time is gray. Requests start
+            relative to the earliest valid entry. Peak counts overlapping half-open intervals.
+            Summed wait can exceed elapsed time.
+          </p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <span>HAR Postcard · MIT · No telemetry</span>
+      <div class="row">
+        <a href="https://github.com/anlan666/har-postcard#readme" target="_blank" rel="noopener"
+          >Documentation</a
+        ><a href="https://github.com/anlan666/har-postcard/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </div>
+    </footer>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
