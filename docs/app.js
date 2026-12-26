@@ -2,7 +2,7 @@
 const $ = (selector, root = document) => root.querySelector(selector)
 function notice(message = '', bad = false) {
   const banner = $('#notice')
-  banner.textContent = message
+  banner.textContent = say(message)
   banner.classList.toggle('bad', bad)
 }
 function save(name, data, mime = 'application/json') {
@@ -59,18 +59,19 @@ async function readText(file, maxMiB = 32) {
 }
 
 const { project, stats, ms, svg, example } = Postcard
-let projected, rounded, items
+let projected, rounded, items, isDemo
 function use(har, demo = false) {
   const full = project(har),
     coarse = project(har, { coarse: true })
   projected = full
   rounded = coarse
-  $('#mode').textContent = demo ? 'Synthetic example' : 'Local capture'
+  isDemo = demo
   $('#view').value = 'all'
   notice()
   render()
 }
 function render() {
+  $('#mode').textContent = isDemo ? say('Synthetic example') : say('Local capture')
   const masked = $('#coarse').checked,
     r = masked ? rounded : projected
   items = [...r.rows]
@@ -79,10 +80,14 @@ function render() {
   if (mode === 'slow') items.sort((a, b) => b.duration - a.duration)
   if (mode === 'wait') items.sort((a, b) => b.parts[4] - a.parts[4])
   const s = stats(items)
-  $('#chart').innerHTML = items.length ? svg(items, masked) : '<p>No matching requests.</p>'
+  $('#chart').innerHTML = items.length
+    ? svg(items, masked)
+    : `<p>${say('No matching requests.')}</p>`
   $('#json').disabled = $('#svg').disabled = !items.length
-  $('#stats').textContent =
-    `${items.length} in view · ${r.skipped} skipped · ${r.adjusted} adjusted`
+  $('#stats').textContent = say(
+    `${items.length} in view · ${r.skipped} skipped · ${r.adjusted} adjusted`,
+    `显示 ${items.length} 条 · 跳过 ${r.skipped} 条 · 已调整 ${r.adjusted} 条`,
+  )
   $('#end').textContent = ms(s.end)
   $('#slow').textContent = items.length
     ? '#' + s.slowest + ' · ' + ms(items.find((x) => x.n === s.slowest).duration)
@@ -112,3 +117,5 @@ $('#example').onclick = () => use(example(), true)
 $('#svg').onclick = () => save('waterfall.svg', svg(items, $('#coarse').checked), 'image/svg+xml')
 $('#json').onclick = () => save('timings.json', JSON.stringify(bundle(items), null, 2))
 $('#example').click()
+
+LocaleUI.onChange(render)

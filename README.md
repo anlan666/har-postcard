@@ -40,3 +40,16 @@ The [HAR timing model](https://github.com/ahmadnassri/har-spec/blob/master/versi
 Peak concurrency counts overlapping intervals excluding their end. In coarse mode zero-length intervals do not contribute. Total waiting time sums individual waits and may exceed elapsed time.
 
 Report issues with synthetic captures only. The [tests](test) include nested privacy markers and timing edge cases.
+
+<!-- portable -->
+
+## Carry a single HTML file
+
+Open the demo in [English](https://anlan666.github.io/har-postcard/?lang=en) or [简体中文](https://anlan666.github.io/har-postcard/?lang=zh). Switch languages from the header. With Node.js 20+ you can also turn a reviewed checkout into one self-contained file. Keep it on a USB drive or use it on a machine without internet access.
+
+```sh
+node scripts/standalone.js > har-postcard.html
+node --test
+```
+
+Open `har-postcard.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.
